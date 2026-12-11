@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Explora Perú | Turismo y Experiencias</title>
+  <!-- Iconos para el footer y detalles visuales -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ENCABEZADO PRINCIPAL -->
+  <header class="main-header">
+    <div class="container header-content">
+      <div class="logo-area" onclick="mostrarVistaInicio()">
+        <span class="badge-wireframe">EXPLORA PERÚ</span>
+        <h1>Explora Perú</h1>
+      </div>
+      <nav class="main-nav">
+        <button id="btn-volver" class="btn-outline hidden" onclick="mostrarVistaInicio()">
+          <i class="fa-solid fa-arrow-left"></i> Volver a Destinos
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- =========================================================
+       WIREFRAME 1: INICIO - LUGARES DESTACADOS DEL MES
+       ========================================================= -->
+  <main id="vista-inicio" class="container section-padding">
+    <div class="section-header">
+      <span class="tag-categoria">WIREFRAME 01 · PORTADA</span>
+      <h2>Lugares destacados del mes</h2>
+      <p>Selecciona un destino para explorar guías, actividades y opciones de hospedaje.</p>
+    </div>
+
+    <div class="grid-destinos">
+      <!-- TARJETA 1: CUSCO -->
+      <article class="card-destino" onclick="abrirDetalleDestino('cusco')">
+        <div class="card-img-wrapper">
+          <img 
+            src="https://images.unsplash.com/photo-1587595431973-160d0d94add1?auto=format&fit=crop&w=900&q=80" 
+            alt="Ciudadela de Machu Picchu en Cusco"
+          />
+          <span class="badge-top">Destacado #1</span>
+        </div>
+
+        <div class="card-body">
+          <h3 class="destino-titulo">Cusco</h3>
+
+          <!-- 3 Breves resúmenes -->
+          <div class="resumen-bloque">
+            <h4><i class="fa-solid fa-person-hiking"></i> Actividades</h4>
+            <p>Trekking por el Camino Inca, tour arqueológico en Sacsayhuamán, recorrido gastronómico en San Blas y visita a la Montaña de 7 Colores.</p>
+          </div>
+
+          <div class="resumen-bloque">
+            <h4><i class="fa-solid fa-map-location-dot"></i> Zonas disponibles</h4>
+            <p>Machu Picchu, Valle Sagrado (Ollantaytambo, Pisac, Moray), Centro Histórico de Cusco y Vinicunca.</p>
+          </div>
+
+          <div class="resumen-bloque">
+            <h4><i class="fa-solid fa-align-left"></i> Descripción breve</h4>
+            <p>Antigua capital del Imperio Inca, reconocida mundialmente por su arquitectura de piedra, historia viva y paisajes andinos imponentes.</p>
+          </div>
+
+          <button class="btn-primary full-width">Explorar Cusco <i class="fa-solid fa-chevron-right"></i></button>
+        </div>
+      </article>
+
+      <!-- TARJETA 2: ICA -->
+      <article class="card-destino" onclick="abrirDetalleDestino('ica')">
+        <div class="card-img-wrapper">
+          <img 
+            src="https://images.unsplash.com/photo-1580619305218-8423a7ef79b4?auto=format&fit=crop&w=900&q=80" 
+            alt="Oasis de la Huacachina en Ica"
+          />
+          <span class="badge-top">Destacado #2</span>
+        </div>
+
+        <div class="card-body">
+          <h3 class="destino-titulo">Ica</h3>
+
+          <!-- 3 Breves resúmenes -->
+          <div class="resumen-bloque">
+            <h4><i class="fa-solid fa-person-hiking"></i> Actividades</h4>
+            <p>Paseo en tubulares (buggies), sandboarding en dunas, cata de piscos y vinos artesanales, y avistamiento de fauna marina.</p>
+          </div>
+
+          <div class="resumen-bloque">
+            <h4><i class="fa-solid fa-map-location-dot"></i> Zonas disponibles</h4>
+            <p>Oasis de la Huacachina, Reserva Nacional de Paracas, Islas Ballestas y Líneas de Nasca.</p>
+          </div>
+
+          <div class="resumen-bloque">
+            <h4><i class="fa-solid fa-align-left"></i> Descripción breve</h4>
+            <p>Tierra del sol eterno, hogar del único oasis natural de Sudamérica, dunas doradas infinitas y bodegas vitivinícolas tradicionales.</p>
+          </div>
+
+          <button class="btn-primary full-width">Explorar Ica <i class="fa-solid fa-chevron-right"></i></button>
+        </div>
+      </article>
+    </div>
+  </main>
+
+  <!-- =========================================================
+       WIREFRAME 2: DETALLE DE ZONA TURÍSTICA (3 COLUMNAS HORIZONTALES)
+       ========================================================= -->
+  <section id="vista-detalle" class="container section-padding hidden">
+    <div class="section-header">
+      <span class="tag-categoria">WIREFRAME 02 · PLANIFICACIÓN DE ZONA</span>
+      <h2 id="detalle-titulo-zona">Zona Turística: Cusco</h2>
+      <p id="detalle-subtitulo-zona">Personaliza tu experiencia seleccionando guías, actividades y hospedaje.</p>
+    </div>
+
+    <!-- 3 CATEGORÍAS HORIZONTALES -->
+    <div class="grid-categorias-horizontal">
+
+      <!-- COLUMNA 1: GUÍAS -->
+      <div class="columna-categoria">
+        <div class="columna-header">
+          <span class="num-col">01</span>
+          <h3>Guías</h3>
+        </div>
+
+        <!-- Imagen referencial: Personas detrás de un guía en un lugar turístico -->
+        <div class="ref-img-box">
+          <img 
+            src="https://images.unsplash.com/photo-1527631746610-bca00a040d60?auto=format&fit=crop&w=800&q=80" 
+            alt="Grupo de turistas siguiendo a un guía en un lugar turístico"
+          />
+          <span class="img-caption">Tour guiado en grupo</span>
+        </div>
+
+        <!-- Descripción detallada de la guía -->
+        <div class="bloque-info">
+          <h4>Descripción detallada de la guía</h4>
+          <p id="guia-descripcion">
+            Nuestros guías oficiales de turismo cuentan con certificación nacional, dominio bilingüe (Español/Inglés) y formación especializada en historia prehispánica, arqueología y primeros auxilios en ruta. Incluyen acompañamiento continuo y asistencia personalizada durante todo el recorrido.
+          </p>
+        </div>
+
+        <!-- Diferentes lugares de guías turísticos en un scroll bar -->
+        <div class="bloque-info">
+          <h4>Lugares disponibles con guía (Desliza)</h4>
+          <div id="guias-scrollbar" class="custom-scrollbar">
+            <!-- Se llena dinámicamente con JS -->
+          </div>
+        </div>
+      </div>
+
+      <!-- COLUMNA 2: ACTIVIDADES -->
+      <div class="columna-categoria">
+        <div class="columna-header">
+          <span class="num-col">02</span>
+          <h3>Actividades</h3>
+        </div>
+
+        <!-- Imagen referencial: Persona tomándole fotografías a otra persona -->
+        <div class="ref-img-box">
+          <img 
+            src="https://images.unsplash.com/photo-1516035069371-29a1b244cc32?auto=format&fit=crop&w=800&q=80" 
+            alt="Persona tomando fotografías a otra persona durante un viaje"
+          />
+          <span class="img-caption">Sesión fotográfica y experiencia</span>
+        </div>
+
+        <!-- Costo Adicional con el costo -->
+        <div class="bloque-info destacado-negro">
+          <div class="flex-between">
+            <h4>Costo Adicional</h4>
+            <span id="actividad-costo" class="precio-tag">S/ 120.00</span>
+          </div>
+          <small>Tarifa por persona según la actividad elegida.</small>
+        </div>
+
+        <!-- Actividades disponibles con un select bar -->
+        <div class="bloque-info">
+          <label for="select-actividades" class="label-form">Actividades disponibles</label>
+          <select id="select-actividades" class="select-bar" onchange="actualizarActividad()">
+            <!-- Opciones cargadas por JS -->
+          </select>
+        </div>
+
+        <!-- Requerimientos -->
+        <div class="bloque-info">
+          <h4>Requerimientos</h4>
+          <ul id="actividad-requerimientos" class="lista-requerimientos">
+            <!-- Lista cargada por JS -->
+          </ul>
+        </div>
+      </div>
+
+      <!-- COLUMNA 3: HOSPEDAJE (ADICIONAL) -->
+      <div class="columna-categoria">
+        <div class="columna-header">
+          <span class="num-col">03</span>
+          <h3>Hospedaje (Adicional)</h3>
+        </div>
+
+        <!-- Imagen referencial: Diseño de hotel -->
+        <div class="ref-img-box">
+          <img 
+            src="https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=800&q=80" 
+            alt="Diseño moderno de hotel boutique"
+          />
+          <span class="img-caption">Alojamiento asociado</span>
+        </div>
+
+        <!-- Select bar: Diferentes presupuestos -->
+        <div class="bloque-info">
+          <label for="select-presupuesto" class="label-form">Selecciona tu presupuesto</label>
+          <select id="select-presupuesto" class="select-bar" onchange="actualizarHospedaje()">
+            <!-- Opciones cargadas por JS -->
+          </select>
+        </div>
+
+        <!-- Disponibilidad -->
+        <div class="bloque-info">
+          <h4>Disponibilidad</h4>
+          <p id="hotel-disponibilidad" class="estado-disponible">
+            <i class="fa-solid fa-circle-check"></i> Disponible (6 habitaciones libres)
+          </p>
+        </div>
+
+        <!-- Fecha y hora -->
+        <div class="bloque-info">
+          <h4>Fecha y hora (Check-in / Check-out)</h4>
+          <div class="inputs-fecha">
+            <input type="date" id="hotel-fecha" class="input-control" />
+            <input type="time" id="hotel-hora" class="input-control" value="14:00" />
+          </div>
+        </div>
+
+        <!-- Dirección -->
+        <div class="bloque-info">
+          <h4>Dirección</h4>
+          <p id="hotel-direccion"><i class="fa-solid fa-location-dot"></i> Av. El Sol 450, Centro Histórico</p>
+        </div>
+
+        <!-- Precios de las habitaciones -->
+        <div class="bloque-info destacado-rojo">
+          <h4>Precios de las habitaciones</h4>
+          <ul id="hotel-precios" class="lista-precios">
+            <!-- Cargado por JS -->
+          </ul>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- =========================================================
+       FOOTER: NÚMERO DE EMPRESA Y 4 WIDGETS SOCIALES
+       ========================================================= -->
+  <footer class="main-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <h3>Explora Perú</h3>
+        <p>Tu portal oficial para descubrir las maravillas del Perú.</p>
+        <div class="empresa-telefono">
+          <i class="fa-solid fa-phone-volume"></i>
+          <span>Central de Atención: <strong>987654321</strong></span>
+        </div>
+      </div>
+
+      <!-- 4 Widgets: Mail, Facebook, Instagram y X -->
+      <div class="footer-widgets">
+        <a href="mailto:contacto@exploraperu.pe" class="widget-social" aria-label="Mail">
+          <i class="fa-solid fa-envelope"></i>
+          <span>Mail</span>
+        </a>
+        <a href="#facebook" class="widget-social" aria-label="Facebook">
+          <i class="fa-brands fa-facebook-f"></i>
+          <span>Facebook</span>
+        </a>
+        <a href="#instagram" class="widget-social" aria-label="Instagram">
+          <i class="fa-brands fa-instagram"></i>
+          <span>Instagram</span>
+        </a>
+        <a href="#x" class="widget-social" aria-label="X">
+          <i class="fa-brands fa-x-twitter"></i>
+          <span>X</span>
+        </a>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p>&copy; 2026 Explora Perú. Todos los derechos reservados.</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
